@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#030a16">
+
+  <title>KELUZ | Business Dashboard</title>
+  <meta name="description" content="KELUZ Web Development business management dashboard.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <a class="brand" href="#overview">KELUZ<span>.</span></a>
+      <p class="tagline">WEB DEVELOPMENT · CONTROL CENTER</p>
+
+      <p class="nav-title">WORKSPACE</p>
+
+      <nav class="nav-list" aria-label="Dashboard navigation">
+        <button class="nav-btn active" data-page="overview">▦ Overview</button>
+        <button class="nav-btn" data-page="projects">▣ Portfolio Projects</button>
+        <button class="nav-btn" data-page="services">◇ Services</button>
+        <button class="nav-btn" data-page="pricing">＄ Pricing</button>
+        <button class="nav-btn" data-page="messages">✉ Enquiries</button>
+        <button class="nav-btn" data-page="analytics">▥ Statistics</button>
+        <button class="nav-btn" data-page="settings">⚙ Settings & Security</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>KELUZ Web Development</strong>
+        <span>Freetown, Sierra Leone</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">KELUZ BUSINESS WORKSPACE</p>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <p class="muted">Manage your business from one place.</p>
+        </div>
+
+        <div class="account-badge">
+          <span class="status-dot"></span>
+          KELUZ Workspace
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="section active" id="overview">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p>Portfolio Projects</p>
+            <strong id="statProjects">0</strong>
+            <span>Saved projects</span>
+          </article>
+
+          <article class="stat-card">
+            <p>Services</p>
+            <strong id="statServices">0</strong>
+            <span>Business offerings</span>
+          </article>
+
+          <article class="stat-card">
+            <p>Pricing Plans</p>
+            <strong id="statPricing">0</strong>
+            <span>Available price records</span>
+          </article>
+
+          <article class="stat-card">
+            <p>Client Enquiries</p>
+            <strong id="statMessages">0</strong>
+            <span>Recorded enquiries</span>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">GET THINGS DONE</p>
+              <h2>Quick Actions</h2>
+            </div>
+          </div>
+
+          <p class="muted">Choose a task to manage your KELUZ business.</p>
+
+          <div class="action-list">
+            <button class="btn primary" id="addProjectBtn">+ Add Project</button>
+            <button class="btn secondary" id="addServiceBtn">+ Add Service</button>
+            <button class="btn secondary" id="addPriceBtn">+ Add Price</button>
+            <button class="btn secondary" data-goto="messages">View Enquiries</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2>Welcome to KELUZ</h2>
+          <p class="muted">
+            Manage portfolio projects, services, pricing and recorded client
+            enquiries from this dashboard.
+          </p>
+
+          <div class="notice">
+            Setup status: this dashboard still needs its JavaScript,
+            data storage connection and authentication configuration.
+            It is not yet a secured private dashboard.
+          </div>
+        </article>
+      </section>
+
+      <!-- PORTFOLIO PROJECTS -->
+      <section class="section" id="projects">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WORK</p>
+            <h2>Portfolio Projects</h2>
+          </div>
+          <button class="btn primary" id="projectsAddBtn">+ Add Project</button>
+        </div>
+
+        <article class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Category</th>
+                <th>Website</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projectsTable"></tbody>
+          </table>
+          <p id="projectsEmpty" class="empty">No projects added yet.</p>
+        </article>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="section" id="services">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHAT YOU OFFER</p>
+            <h2>Services Manager</h2>
+          </div>
+          <button class="btn primary" id="servicesAddBtn">+ Add Service</button>
+        </div>
+
+        <article class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTable"></tbody>
+          </table>
+          <p id="servicesEmpty" class="empty">No services added yet.</p>
+        </article>
+      </section>
+
+      <!-- PRICING -->
+      <section class="section" id="pricing">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR RATES</p>
+            <h2>Pricing Manager</h2>
+          </div>
+          <button class="btn primary" id="pricingAddBtn">+ Add Price</button>
+        </div>
+
+        <article class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Price</th>
+                <th>Details</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="pricingTable"></tbody>
+          </table>
+          <p id="pricingEmpty" class="empty">No pricing plans added yet.</p>
+        </article>
+      </section>
+
+      <!-- CLIENT ENQUIRIES -->
+      <section class="section" id="messages">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CLIENT RELATIONSHIPS</p>
+            <h2>Client Enquiries</h2>
+          </div>
+          <button class="btn primary" id="messagesAddBtn">+ Record Enquiry</button>
+        </div>
+
+        <article class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Contact</th>
+                <th>Message</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messagesTable"></tbody>
+          </table>
+          <p id="messagesEmpty" class="empty">No enquiries recorded yet.</p>
+          <p class="muted small">
+            Website enquiries will not appear here until we connect a real
+            data source.
+          </p>
+        </article>
+      </section>
+
+      <!-- STATISTICS -->
+      <section class="section" id="analytics">
+        <article class="panel">
+          <p class="eyebrow">BUSINESS OVERVIEW</p>
+          <h2>Record Statistics</h2>
+          <p class="muted">
+            These charts will summarize records managed by this dashboard.
+          </p>
+          <div id="analyticsBars"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Website Visitors</h2>
+          <p class="muted">
+            Visitor analytics are not connected yet. We'll add them when
+            a reliable analytics source is configured.
+          </p>
+        </article>
+      </section>
+
+      <!-- SETTINGS AND SECURITY -->
+      <section class="section" id="settings">
+        <article class="panel">
+          <p class="eyebrow">BUSINESS INFORMATION</p>
+          <h2>Workspace Settings</h2>
+          <p><strong>Business:</strong> KELUZ Web Development</p>
+          <p><strong>Email:</strong> kelechikanukele033@gmail.com</p>
+          <p><strong>WhatsApp:</strong> +23279613842</p>
+          <p><strong>Location:</strong> Freetown, Sierra Leone</p>
+        </article>
+
+        <article class="panel">
+          <p class="eyebrow">ACCOUNT PROTECTION</p>
+          <h2>Security Setup</h2>
+
+          <div class="notice warning">
+            Authentication is not connected yet. The dashboard is not
+            currently private or protected. A hidden navigation link or
+            noindex setting does not prevent people from opening a static page.
+          </div>
+
+          <p class="muted">
+            We will configure Supabase authentication and database permissions,
+            then set up and test suitable hosting protection.
+          </p>
+        </article>
+
+        <article class="panel">
+          <h2>Local Data Backup</h2>
+          <p class="muted">
+            Backup and reset actions will be enabled when the JavaScript file
+            is connected.
+          </p>
+          <div class="action-list">
+            <button class="btn secondary" id="exportBtn">Export Backup</button>
+            <button class="btn danger" id="resetBtn">Clear Local Data</button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="main-footer">
+        <span>KELUZ Web Development</span>
+        <span>Dashboard · Setup in progress</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT RECORD DIALOG -->
+  <div class="modal" id="recordModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true"
+         aria-labelledby="modalTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORKSPACE RECORD</p>
+          <h2 id="modalTitle">Add Record</h2>
+        </div>
+        <button class="btn secondary" id="closeModalBtn" type="button">Close</button>
+      </div>
+
+      <form id="recordForm">
+        <div id="modalFields" class="form-grid"></div>
+
+        <div class="action-list form-actions">
+          <button class="btn primary" type="submit">Save Record</button>
+          <button class="btn secondary" id="cancelModalBtn" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
